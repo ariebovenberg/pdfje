@@ -1,12 +1,29 @@
 version: 2
 updates:
+# Monthly is enough for a project without active development.
+# Security updates don't wait for this schedule.
 - package-ecosystem: uv
   directory: "/"
   schedule:
-    interval: daily
-    time: "04:00"
-  open-pull-requests-limit: 10
+    interval: monthly
+  cooldown:
+    default-days: 7
+  # Only touch pyproject.toml bounds when the lockfile can't satisfy them,
+  # so users' minimum versions of fonttools and pyphen stay put.
+  versioning-strategy: increase-if-necessary
+  groups:
+    python:
+      patterns: ["*"]
+  commit-message:
+    prefix: "🤖 "
 - package-ecosystem: "github-actions"
   directory: "/"
   schedule:
-    interval: "weekly"
+    interval: monthly
+  cooldown:
+    default-days: 7
+  groups:
+    actions:
+      patterns: ["*"]
+  commit-message:
+    prefix: "🤖 "

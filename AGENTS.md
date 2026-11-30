@@ -17,8 +17,10 @@ pytest --output-path=output/          # write generated PDFs to a directory
 
 make fix                              # auto-format and fix imports with Ruff
 make lint                             # Ruff linting
+make ci-lint                          # everything CI's lint job runs, incl. zizmor and actionlint
 make mypy                             # type checking (strict on src/, relaxed on tests/)
 make test                             # run the test suite with coverage
+make update                           # upgrade all locked dependencies
 ```
 
 ## Architecture
@@ -57,5 +59,5 @@ make test                             # run the test suite with coverage
 - Coverage target is 99%. `vendor/`, `__repr__`, `overload`, `NotImplementedError`, and `TYPE_CHECKING` blocks are excluded.
 - Tests use `hypothesis` for property-based testing and `pytest-benchmark` for performance (disabled by default).
 - The `@pytest.mark.slow` marker gates expensive tests behind `--runslow`.
-- Python 3.10+ — no compatibility shims needed. Uses `itertools.pairwise`, `functools.cache` directly.
+- Python 3.11+ — no compatibility shims needed. Uses `itertools.pairwise`, `functools.cache` directly.
 - Optional dependencies: `fonttools` (font embedding via `pdfje[fonts]`), `pyphen` (hyphenation via `pdfje[hyphens]`). Code must work without them.

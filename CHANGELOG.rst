@@ -1,6 +1,17 @@
 Changelog
 =========
 
+Unreleased
+----------
+
+**Breaking**
+
+- 🐍 Drop Python 3.10 support, which reached end-of-life in October 2026
+
+**Added**
+
+- 🐍 Official Python 3.13, 3.14, and 3.15 compatibility
+
 0.6.1 (2023-11-13)
 ------------------
 
