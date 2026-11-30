@@ -2,6 +2,10 @@
 init:
 	uv sync --locked --all-groups --all-extras
 
+.PHONY: update
+update:
+	uv lock --upgrade
+
 .PHONY: clean
 clean:
 	rm -rf .coverage .hypothesis .mypy_cache .pytest_cache .ruff_cache *.egg-info
@@ -21,6 +25,16 @@ fix:
 lint:
 	uv run ruff check .
 
+.PHONY: ci-lint
+ci-lint:
+	uv lock --check
+	uv run ruff format --check .
+	uv run ruff check .
+	uv run slotscheck -m pdfje
+	uv run actionlint
+	# offline: the same audits with or without a GH_TOKEN
+	uv run zizmor --offline .
+
 .PHONY: mypy
 mypy:
 	uv run mypy --pretty --strict src examples/
@@ -34,9 +48,3 @@ test:
 docs:
 	@touch docs/api.rst
 	uv run make -C docs/ html
-
-.PHONY: publish
-publish:
-	rm -rf dist/*
-	uv build
-	twine upload dist/*

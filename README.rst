@@ -28,8 +28,15 @@
 
 **Write beautiful PDFs in declarative Python.**
 
-⚠️ Warning: this is a niche library. It excells in specific use cases.
+⚠️ Warning: this is a niche library. It excels in specific use cases.
 It's not a swiss-army-knife PDF library.
+
+Project status
+--------------
+
+**Pdfje** isn't under active development.
+It may still get occasional updates, such as dependency upgrades or fixes,
+but without any guarantees.
 
 Features
 --------
@@ -160,7 +167,7 @@ Contributing
 Here are some useful tips for developing in the ``pdfje`` codebase itself:
 
 - Install dependencies with ``uv sync --locked --all-groups --all-extras``.
-- To write output files during tests, use ``pytest --output-path=<outpur-dir>``
+- To write output files during tests, use ``pytest --output-path=<output-dir>``
 - To also run more comprehensive but 'slow' tests, use ``pytest --runslow``
 
 Acknowledgements
